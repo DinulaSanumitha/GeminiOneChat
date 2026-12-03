@@ -30,7 +30,7 @@ class MainActivity : AppCompatActivity() {
     private val bg = Color.rgb(16, 17, 26)
     private val panel = Color.rgb(29, 30, 43)
     private val purple = Color.rgb(183, 160, 255)
-    private val text = Color.rgb(245, 243, 255)
+    private val primaryTextColor = Color.rgb(245, 243, 255)
     private val muted = Color.rgb(170, 168, 188)
     private lateinit var messages: LinearLayout
     private lateinit var scroll: ScrollView
@@ -104,7 +104,7 @@ class MainActivity : AppCompatActivity() {
         input = EditText(this).apply {
             hint = "Message Gemini..."
             setHintTextColor(muted)
-            setTextColor(text)
+            setTextColor(primaryTextColor)
             textSize = 15f
             minLines = 1
             maxLines = 4
@@ -233,7 +233,7 @@ class MainActivity : AppCompatActivity() {
             setLineSpacing(dp(3).toFloat(), 1f)
             setPadding(dp(15), dp(12), dp(15), dp(12))
             background = rounded(if (isUser) Color.rgb(75, 62, 117) else panel, 20)
-            textIsSelectable = true
+            setTextIsSelectable(true)
         }
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
