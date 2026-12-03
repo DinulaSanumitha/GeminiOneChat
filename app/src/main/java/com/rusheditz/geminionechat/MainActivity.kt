@@ -68,7 +68,7 @@ class MainActivity : AppCompatActivity() {
             gravity = Gravity.CENTER_VERTICAL
         }
         val titleBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        titleBox.addView(label("Gemini", 29f, text, true))
+        titleBox.addView(label("Gemini", 29f, primaryTextColor, true))
         titleBox.addView(label("ONE CHAT  •  AI ASSISTANT", 10f, muted, true))
         top.addView(titleBox, LinearLayout.LayoutParams(0, -2, 1f))
         val keyButton = pillButton("⚙  Keys", panel, purple)
@@ -229,7 +229,7 @@ class MainActivity : AppCompatActivity() {
         val bubble = TextView(this).apply {
             text = content
             textSize = 15f
-            setTextColor(text)
+            setTextColor(primaryTextColor)
             setLineSpacing(dp(3).toFloat(), 1f)
             setPadding(dp(15), dp(12), dp(15), dp(12))
             background = rounded(if (isUser) Color.rgb(75, 62, 117) else panel, 20)
@@ -263,7 +263,7 @@ class MainActivity : AppCompatActivity() {
                 hint = "Gemini API key ${i + 1}"
                 setSingleLine(true)
                 textSize = 14f
-                setTextColor(text)
+                setTextColor(primaryTextColor)
                 setHintTextColor(muted)
                 inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
                 setPadding(dp(12), dp(10), dp(12), dp(10))
